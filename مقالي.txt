@@ -1,0 +1,27 @@
+1//
+Event Loop هو اللي بيخلي Nodejs يشتغل Asynchronous وينفذ العمليات كله من غير ما يعلق حاجه
+ 
+2//
+ Libuv هو المكتبة C++ مسؤولة عن (async operations - file system  - network)
+
+//3
+ Async operations هو بيبعت العمليات لـ Libuv وبعد ما تخلص ترجع للـ callback
+
+//4
+
+Call Stack : بينفذ الكود
+Event Queue : فيه callbacks
+Event Loop : بينقل من queue للـ stack
+
+
+//5
+ Thread Pool هو مجموعة threads بتنّفذ العمليات الثقيلة زي
+UV_THREADPOOL_SIZE=8
+
+
+//6 
+
+Blocking : شغال synchronous  يوقف البرنامج لحين ما يخلص الجزء 
+Non-blocking :  ينفذ العمليات كله من غير ما يعلق حاجه شغال Asynchronous 
+
+
