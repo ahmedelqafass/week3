@@ -11,14 +11,13 @@ const server = http.createServer((req, res) => {
 
     if (method === 'POST' && url === '/user') {
         let newUser = "";
-        let body = ""; // اتضاف
-
+        let body = ""; 
         req.on('data', (chunk) => {
-            body += chunk; // اتعدل
+            body += chunk; 
         });
 
         req.on('end', () => {
-            newUser = JSON.parse(body); // اتعدل
+            newUser = JSON.parse(body); 
 
             res.writeHead(200, { 'Content-Type': 'application/json' });
 
@@ -44,14 +43,13 @@ const server = http.createServer((req, res) => {
     } else if (method === 'PATCH' && url.startsWith("/user/")) {
         const id = req.url.split("/")[2];
         let updatedUser = "";
-        let body = ""; // اتضاف
-
+        let body = ""; 
         req.on('data', (chunk) => {
-            body += chunk; // اتعدل
+            body += chunk;
         });
 
         req.on('end', () => {
-            updatedUser = JSON.parse(body); // اتعدل
+            updatedUser = JSON.parse(body); 
 
             const userIndex = jsonData.findIndex((user) => user.id === parseInt(id));
 
